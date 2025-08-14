@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { getRestockRecommendation } from './actions';
 import {
   Card,
@@ -51,7 +52,7 @@ function SubmitButton() {
 }
 
 export function RestockAlertForm() {
-  const [state, formAction] = useFormState(getRestockRecommendation, null);
+  const [state, formAction] = useActionState(getRestockRecommendation, null);
 
   return (
     <div className="grid gap-8 md:grid-cols-2">
